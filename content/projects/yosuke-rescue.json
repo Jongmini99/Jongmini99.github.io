@@ -175,7 +175,7 @@
   "published": true,
   "displayOrder": 5,
   "playBuild": {
-    "url": "https://github.com/Jongmini99/Jongmini99.github.io/releases/download/yosuke-rescue-test-20261125/YosukeRescue_Windows_test_20261125.zip",
+    "url": "https://github.com/Jongmini99/Jongmini99.github.io/releases/download/yosuke-rescue-20261129/YosukeRescue_Windows_20261129.zip",
     "platform": "Windows 10/11 (64비트)",
     "size": "221MB",
     "note": "\"Windows의 PC 보호\" 창이 뜨면 [추가 정보] → [실행]을 눌러 주세요. 서명되지 않은 개인 제작 게임이라 나오는 안내입니다."
@@ -555,7 +555,7 @@
       "title": "플레이 방법",
       "visible": true,
       "width": "half",
-      "intro": "Windows 테스트 빌드(2026-11-25)입니다. 자세한 내용은 ZIP 안의 README.txt에 있습니다.",
+      "intro": "Windows 빌드(2026-11-29)입니다. 자세한 내용은 ZIP 안의 README.txt에 있습니다.",
       "rows": [
         {
           "label": "1. 압축 풀기",
