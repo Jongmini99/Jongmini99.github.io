@@ -6,6 +6,7 @@ import "@/styles/globals.css";
 import { getSettings } from "@/content/loaders";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { Analytics } from "@/components/layout/Analytics";
 
 export function generateMetadata(): Metadata {
   const settings = getSettings();
@@ -31,6 +32,7 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const { goatcounterCode } = getSettings();
   return (
     <html lang="ko">
       <body className="flex min-h-dvh flex-col antialiased">
@@ -45,6 +47,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           {children}
         </main>
         <SiteFooter />
+        {goatcounterCode && process.env.NODE_ENV === "production" ? (
+          <Analytics code={goatcounterCode} />
+        ) : null}
       </body>
     </html>
   );

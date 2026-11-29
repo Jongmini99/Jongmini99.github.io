@@ -334,6 +334,11 @@ export const SettingsSchema = z.object({
   siteDescription: text,
   /** OG 기본 이미지 (선택) */
   ogImage: optionalMedia,
+  /** GoatCounter 방문 통계 코드 (선택, <코드>.goatcounter.com). 비우면 통계 스크립트를 싣지 않는다 */
+  goatcounterCode: z.preprocess(
+    emptyToUndefined,
+    z.string().trim().regex(/^[a-z0-9-]+$/).optional(),
+  ),
 });
 
 /** 소개 섹션: 핵심 강점 카드 */

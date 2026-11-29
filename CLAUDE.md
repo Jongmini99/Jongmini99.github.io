@@ -59,6 +59,7 @@ npm run audit             # 뷰포트별 가로 넘침 및 접근성(axe) 점검
 | `src/components/layout/nav.ts` | 상단 메뉴 정의(페이지 단위: 소개 `/` · 프로젝트 `/projects/`, 2026-11-25). 홈 안의 섹션 이동은 오른쪽 점 내비게이션(`SectionSpy`, `page.tsx`의 `spyItems`)이 맡는다. |
 | **정적 에셋 경로** | 업로드 파일은 `public/uploads/...`에 두고 `/uploads/...` 경로로 참조한다. 모든 `<img>` 태그 및 다운로드 링크는 반드시 `withBasePath()` 유틸리티로 감싼다. |
 | **외부 링크 및 보안** | 외부 링크는 `target="_blank" rel="noopener noreferrer"`와 스크린 리더용 `"(새 창)"` 텍스트를 포함한다. Markdown 원시 HTML 렌더링 및 `dangerouslySetInnerHTML` 사용을 엄격히 금지한다. |
+| **방문 통계** | GoatCounter(쿠키 없음, 2026-11-29 도입). `content/site/settings.json`의 `goatcounterCode`로 켜고 끄며, 스크립트는 `src/components/layout/Analytics.tsx`에서만 불러온다. 그 밖의 외부 추적·광고 스크립트는 추가하지 않는다. |
 | **빌드 패치 격리** | Next.js 16 정적 내보내기의 프리페치 경로 버그 우회를 위해 `scripts/fix-export-prefetch.mjs`가 빌드 파이프라인에 포함되어 있다. 프레임워크 패치 이후에는 즉시 제거하여 기술 부채를 청산한다. |
 
 ## 6. 디자인 시스템 규칙 (2026-11-16 개편 기준)

@@ -44,6 +44,7 @@ Gemini 모델은 Orca에 연결된 Antigravity CLI(`agy`)로 사용한다. 프�
 - **아이콘** `src/components/ui/Icon.tsx`: 콘텐츠에는 아이콘 키만 저장 (`crosshair`, `chart`, `biohazard`, `swords`, `unity`, `lua`, `csharp` …). 알 수 없는 키는 무시.
 - **섹션** `src/components/sections`: `SectionRenderer`가 섹션 `type`별 블록을 선택. 섹션 `width: half` 두 개가 연속되면 데스크톱에서 2열.
 - **폰트**: Pretendard(dynamic subset) + Inter를 npm 패키지에서 번들링 (외부 폰트 서버 호출 없음).
+- **방문 통계**: GoatCounter(쿠키 없음). `content/site/settings.json`의 `goatcounterCode`가 있으면 `Analytics.tsx`가 `gc.zgo.at/count.js`를 불러 페이지 이동마다 집계한다. 비우면 스크립트를 싣지 않는다. 대시보드: `https://<코드>.goatcounter.com`.
 - **접근성**: 본문 바로가기, `aria-current` 메뉴/목차, WAI-ARIA 탭(←/→), `<dialog>` 라이트박스(Esc), `prefers-reduced-motion` 시 전환·부드러운 스크롤 비활성화.
 
 ## 빌드 후처리
