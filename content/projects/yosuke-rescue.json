@@ -92,17 +92,17 @@
   },
   "thumbnail": {
     "src": "/uploads/images/yosuke-rescue/yosuke-thumbnail-neon-street.jpg",
-    "alt": "요스케 구출 대작전 3-2 밤 네온 번화가 스테이지 — 상가 건물 앞 도로 위의 플레이어와 적, 토큰 블록"
+    "alt": "요스케 구출 대작전 3-3 네온 놀이공원 스테이지 — 대관람차와 ENTROPIC LAND 입구 앞의 플레이어와 적"
   },
   "heroImage": {
     "src": "/uploads/images/yosuke-rescue/yosuke-hero-worldmap.jpg",
-    "alt": "요스케 구출 대작전 월드맵 — 동네 상가부터 초고층 타워까지 도시 단면 디오라마로 이어진 스테이지 경로"
+    "alt": "요스케 구출 대작전 월드맵 — 구름 위에 뜬 도시 단면 디오라마 섬, 동네 상가부터 노을 속 본사 타워까지 이어진 스테이지 경로"
   },
   "gallery": [
     {
       "src": "/uploads/images/yosuke-rescue/yosuke-gallery-08-worldmap.jpg",
-      "alt": "도시 단면 디오라마 월드맵 전경 — 스테이지를 잇는 경로와 상점·업적 메뉴",
-      "caption": "단면 디오라마 월드맵"
+      "alt": "월드맵 — 노을 속 공장 지대를 지나 본사 타워 층층이 이어지는 스테이지 경로",
+      "caption": "월드맵 — 본사 타워로 가는 길"
     },
     {
       "src": "/uploads/images/yosuke-rescue/yosuke-gallery-02-neighborhood.jpg",
@@ -111,27 +111,27 @@
     },
     {
       "src": "/uploads/images/yosuke-rescue/yosuke-gallery-03-ground-pound.jpg",
-      "alt": "1-2 스테이지 — 내려찍기로 토큰 블록을 깨는 순간",
+      "alt": "1-2 스테이지 — 내려찍기로 토큰 블록을 깨고 토큰이 튀어나오는 순간",
       "caption": "1-2 내려찍기로 토큰 블록을 깨는 순간"
     },
     {
       "src": "/uploads/images/yosuke-rescue/yosuke-gallery-04-neon-street.jpg",
-      "alt": "3-2 밤 네온 번화가 스테이지 — 상가 건물 앞의 적과 블록",
-      "caption": "3-2 밤 네온 번화가"
+      "alt": "3-3 네온 놀이공원 스테이지 — 대관람차와 롤러코스터 앞에서 점프하는 플레이어와 적",
+      "caption": "3-3 네온 놀이공원"
     },
     {
       "src": "/uploads/images/yosuke-rescue/yosuke-gallery-05-tower.jpg",
-      "alt": "5-2 초고층 타워 스테이지 — 사무실 층을 지나는 플레이어와 적, 블록",
-      "caption": "5-2 초고층 타워"
+      "alt": "5-3 초고층 타워 스테이지 — 서버 랙이 늘어선 층을 지나는 플레이어와 드론형 적, 토큰 블록",
+      "caption": "5-3 초고층 타워"
     },
     {
       "src": "/uploads/images/yosuke-rescue/yosuke-gallery-06-boss-fight.jpg",
-      "alt": "1-5 보스전 — 체력 바가 표시된 보스 「뿔난돼지」와 플레이어",
+      "alt": "1-5 보스전 — 장애물에 부딪힌 보스 「뿔난돼지」 위로 뛰어오르는 플레이어와 체력 바, 공격 안내 문구",
       "caption": "1-5 보스 「뿔난돼지」"
     },
     {
       "src": "/uploads/images/yosuke-rescue/yosuke-gallery-07-final-boss.jpg",
-      "alt": "5-5 최종 보스전 — 체력 바가 표시된 블록형 보스와 네온 기둥 아레나",
+      "alt": "5-5 최종 보스전 — 체력 바가 표시된 블록형 보스가 네온 기둥 아레나 바닥으로 브레스를 쏘는 장면",
       "caption": "5-5 최종 보스 「클로드 코드」"
     },
     {
@@ -259,7 +259,7 @@
         },
         {
           "src": "/uploads/images/yosuke-rescue/yosuke-gallery-03-ground-pound.jpg",
-          "alt": "1-2 스테이지 — 내려찍기로 토큰 블록을 깨는 순간",
+          "alt": "1-2 스테이지 — 내려찍기로 토큰 블록을 깨고 토큰이 튀어나오는 순간",
           "caption": "1-2 내려찍기로 토큰 블록을 깨는 순간"
         }
       ],
@@ -434,12 +434,12 @@
       "figures": [
         {
           "src": "/uploads/images/yosuke-rescue/yosuke-gallery-04-neon-street.jpg",
-          "alt": "3-2 밤 네온 번화가 스테이지 — 상가 건물 앞의 적과 블록",
-          "caption": "3-2 밤 네온 번화가"
+          "alt": "3-3 네온 놀이공원 스테이지 — 대관람차와 롤러코스터 앞에서 점프하는 플레이어와 적",
+          "caption": "3-3 네온 놀이공원"
         },
         {
           "src": "/uploads/images/yosuke-rescue/yosuke-gallery-07-final-boss.jpg",
-          "alt": "5-5 최종 보스전 — 체력 바가 표시된 블록형 보스와 네온 기둥 아레나",
+          "alt": "5-5 최종 보스전 — 체력 바가 표시된 블록형 보스가 네온 기둥 아레나 바닥으로 브레스를 쏘는 장면",
           "caption": "5-5 최종 보스 「클로드 코드」"
         }
       ],
