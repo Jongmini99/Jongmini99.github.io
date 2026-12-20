@@ -23,7 +23,7 @@ function splitCaption(caption: string | undefined, fallback: string) {
  * 홈 이미지 카드 (AI 업무 자동화·현업 실무 경험) (세로 카드: 위 큰 도표 + 아래 제목·설명).
  * 도표 글씨가 작아 카드를 누르면 라이트박스로 크게 보여 준다 (←/→ 이동, Esc 닫기).
  */
-const GRID = { 2: "md:grid-cols-2", 3: "md:grid-cols-3", 4: "sm:grid-cols-2 lg:grid-cols-4" } as const;
+const GRID = { 2: "md:grid-cols-2", 3: "md:grid-cols-3", 4: "sm:grid-cols-2 lg:grid-cols-4", 5: "sm:grid-cols-2 lg:grid-cols-5" } as const;
 const ASPECT = { video: "aspect-video", portrait: "aspect-[4/5]" } as const;
 
 export function WorkflowCards({

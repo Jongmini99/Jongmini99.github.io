@@ -111,7 +111,7 @@ function ShowcaseSection({
   id: string;
   data: ShowcaseSectionData;
   fallback: string;
-  columns: 3 | 4;
+  columns: 3 | 4 | 5;
   aspect?: "video" | "portrait";
   numberPrefix?: string;
   className?: string;
@@ -436,7 +436,7 @@ export default function HomePage() {
             id="career-field"
             data={fieldWork}
             fallback="현업 실무 경험"
-            columns={4}
+            columns={fieldWork.items.length >= 5 ? 5 : 4}
             aspect="portrait"
           />
         )}
