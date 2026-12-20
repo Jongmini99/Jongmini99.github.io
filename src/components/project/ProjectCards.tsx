@@ -5,9 +5,7 @@ import {
   ArrowUpRight,
   Check,
   CircleAlert,
-  Sparkles,
   Trophy,
-  User,
   Wrench,
 } from "lucide-react";
 import { PlayBuildButton, PlayBuildNote } from "./PlayBuild";
@@ -17,9 +15,7 @@ type AwardItem = Awards["items"][number];
 import { MediaImage } from "@/components/ui/Media";
 import { AwardMedal } from "@/components/ui/AwardMedal";
 import { YouTubeFrame } from "@/components/sections/Videos";
-import { WorkflowCards } from "./WorkflowCards";
 import { ButtonLink } from "@/components/ui/Button";
-import { SectionIntro } from "@/components/ui/Typography";
 import { Container } from "@/components/layout/Container";
 import { formatPeriod } from "@/lib/format";
 import { cx } from "@/lib/cx";
@@ -27,18 +23,11 @@ import { withBasePath } from "@/lib/base-path";
 
 const href = (p: Project) => `/projects/${p.slug}/`;
 
-/** 흐름 단계 라벨의 "(본인)" / "(AI)" 표기를 읽어 단계 주체를 구분한다. */
-function splitActor(label: string): { name: string; actor?: "human" | "ai" } {
-  const m = label.match(/^(.*?)\s*\((본인|AI)\)\s*$/);
-  if (!m) return { name: label };
-  return { name: m[1]!, actor: m[2] === "AI" ? "ai" : "human" };
-}
-
 /**
  * 홈 대표 프로젝트 화면 (첫 화면 다음 두 번째 화면).
  * 제목은 작게, 강조할 내용(한 줄 소개·핵심 성과 불릿·작업 흐름)은 크게 보여 준다.
  * 비주얼은 YouTube 영상(videos 첫 번째, 클릭 시 재생) → 무음 반복 영상(heroVideo) → 상세 헤더 이미지 → 대표 이미지 순.
- * 작업 흐름(AI 게임 제작 파이프라인)은 다음 화면(FeaturedPipeline)으로 나눠 보여 준다.
+ * 작업 흐름(AI 게임 제작 파이프라인) 도표는 상세 페이지에 두고, 첫 흐름(flow) 섹션으로 바로 가는 버튼을 둔다.
  */
 export function FeaturedBand({
   project,
@@ -51,6 +40,7 @@ export function FeaturedBand({
   const headingId = `${id}-title`;
   const youtube = project.videos[0];
   const video = project.heroVideo;
+  const pipeline = project.sections.find((s) => s.type === "flow" && s.visible);
   return (
     <section
       id={id}
@@ -113,6 +103,14 @@ export function FeaturedBand({
                   프로젝트 상세 보기
                   <ArrowRight className="size-4" aria-hidden="true" />
                 </ButtonLink>
+                {pipeline && (
+                  <ButtonLink
+                    href={`${href(project)}#${pipeline.id}`}
+                    variant="outline"
+                  >
+                    AI 제작 파이프라인 보기
+                  </ButtonLink>
+                )}
                 {project.playBuild && (
                   <PlayBuildButton build={project.playBuild} idPrefix={id} />
                 )}
@@ -170,108 +168,6 @@ export function FeaturedBand({
               )}
             </div>
           </div>
-        </div>
-      </Container>
-    </section>
-  );
-}
-
-/**
- * 홈 대표 프로젝트 다음 화면: 상세 페이지의 첫 흐름(flow) 섹션을 가져와 보여 준다.
- * 도표가 있으면 큰 도표 카드(클릭 시 확대), 없으면 단계 카드 — 사람(결정·검증)과 AI(설계·제작·검사)를 구분.
- */
-export function FeaturedPipeline({
-  project,
-  id,
-}: {
-  project: Project;
-  id: string;
-}) {
-  const flow = project.sections.find(
-    (s): s is Extract<Project["sections"][number], { type: "flow" }> =>
-      s.type === "flow" && s.visible,
-  );
-  if (!flow || (flow.figures.length === 0 && flow.steps.length === 0))
-    return null;
-  const headingId = `${id}-title`;
-  return (
-    <section
-      id={id}
-      aria-labelledby={headingId}
-      className="relative flex items-center overflow-hidden bg-band py-section lg:min-h-[calc(100svh-var(--spacing-header))] lg:snap-start lg:py-14"
-    >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute -top-40 -right-24 size-[30rem] rounded-full bg-accent/10 blur-3xl" />
-      </div>
-      {/*
-        도표를 크게: 이 화면만 폭을 96rem까지 넓히되 두 가지 상한을 둔다.
-        - 세로: 데스크톱 한 화면에 들어가도록 (100svh − 헤더·위아래 여백·제목·설명 2줄·카드 글 영역 약 30rem) × 32/9(16:9 카드 두 장) + 카드 간격
-        - 가로: 오른쪽 섹션 점 내비게이션의 현재 위치 라벨(84rem↑ 번호, 100rem↑ 번호+이름)과 겹치지 않도록 좌우 여백(--spy) 확보
-      */}
-      <Container className="relative lg:max-w-[96rem]">
-        <div className="mx-auto flex w-full flex-col gap-6 [--spy:0px] min-[84rem]:[--spy:6.5rem] min-[100rem]:[--spy:14rem] lg:max-w-[min(100%,calc((100svh_-_30rem)_*_3.55_+_1.25rem),calc(100vw_-_2_*_var(--spy)))] lg:gap-8">
-          <div className="flex flex-col gap-3">
-            <h2
-              id={headingId}
-              className="text-[clamp(1.5rem,1.1rem+1.2vw,2.1rem)] font-bold tracking-[-0.04em] text-fg"
-            >
-              {flow.title}
-            </h2>
-            {flow.intro && <SectionIntro text={flow.intro} />}
-          </div>
-          {flow.figures.length > 0 ? (
-            <WorkflowCards figures={flow.figures} label={flow.title} />
-          ) : (
-            <div>
-              <ol
-                className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[repeat(var(--n),minmax(0,1fr))]"
-                style={{ "--n": flow.steps.length } as React.CSSProperties}
-              >
-                {flow.steps.map((step, i) => {
-                  const { name, actor } = splitActor(step.label);
-                  const human = actor === "human";
-                  return (
-                    <li
-                      key={i}
-                      className={cx(
-                        "flex min-w-0 flex-col gap-2 rounded-inner border p-4",
-                        human
-                          ? "border-accent/60 bg-accent-soft"
-                          : "border-band-line bg-bg/40",
-                      )}
-                    >
-                      <p className="flex items-center gap-2">
-                        {actor && (
-                          <span
-                            className={cx(
-                              "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-bold",
-                              human
-                                ? "bg-accent-solid text-accent-fg"
-                                : "bg-surface-raised text-fg-muted",
-                            )}
-                          >
-                            {human ? (
-                              <User className="size-3" aria-hidden="true" />
-                            ) : (
-                              <Sparkles className="size-3" aria-hidden="true" />
-                            )}
-                            {human ? "본인" : "AI"}
-                          </span>
-                        )}
-                        <span className="text-sm font-bold text-fg">
-                          <span className="sr-only">{i + 1}단계: </span>
-                          {name}
-                        </span>
-                      </p>
-                      <p className="text-sm leading-snug text-fg-muted">
-                        {step.text}
-                      </p>
-                    </li>
-                  );
-                })}
-              </ol>
-            </div>
-          )}
         </div>
       </Container>
     </section>

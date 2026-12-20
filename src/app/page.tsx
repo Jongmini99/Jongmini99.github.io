@@ -1,4 +1,3 @@
-import { Fragment } from "react";
 import type { z } from "zod";
 import type { ShowcaseSectionSchema } from "@/content/schema";
 import { WorkflowCards } from "@/components/project/WorkflowCards";
@@ -18,7 +17,6 @@ import { MediaImage } from "@/components/ui/Media";
 import { ButtonLink } from "@/components/ui/Button";
 import {
   FeaturedBand,
-  FeaturedPipeline,
   ProjectGrid,
   TRACKS,
 } from "@/components/project/ProjectCards";
@@ -42,9 +40,10 @@ import { TrailerButton } from "@/components/project/TrailerButton";
  * 앞 2화면: 첫인상을 결정하는 구간
  *   ① 히어로(#top): 한 줄 소개·자기소개·나의 강점·성과 배지·사진 + 상장 카드
  *   ② 대표 프로젝트(#featured): 한 줄 소개·핵심 성과·영상
- *   ②-2 AI 게임 제작 파이프라인(#featured-pipeline): 대표 프로젝트의 작업 흐름 도표
- * 그 아래도 한 화면 = 한 섹션: 프로젝트(#projects AI / #projects-game 기획·개발 / #projects-document 문서) →
- *   경험(#experience 플레이 / #experience-field 현장)
+ *      (AI 게임 제작 파이프라인 도표는 상세 페이지의 #pipeline에 있고, 이 화면의 버튼으로 연결한다)
+ * 그 아래도 한 화면 = 한 섹션: AI 프로젝트(#projects) → AI 업무 자동화(#ai-automation) →
+ *   현업 실무 경험(#career-field) → 플레이 경험(#experience) →
+ *   기획·개발(#projects-game) → 문서(#projects-document) → 현장 경험(#experience-field)
  * 연락하기는 섹션 없이 상단 바의 작은 버튼(연락처 대화상자)으로 제공한다.
  * 섹션 id는 상단 메뉴(nav.ts)의 앵커와 맞춘다.
  */
@@ -138,16 +137,64 @@ function ShowcaseSection({
   );
 }
 
+type ProjectSlide = {
+  key: string;
+  title: string;
+  description?: string;
+  items: ReturnType<typeof getPublishedProjects>;
+};
+
+/** 프로젝트 분류(track) 한 화면 */
+function ProjectSlideSection({
+  slide,
+  id,
+  awards,
+}: {
+  slide: ProjectSlide;
+  id: string;
+  awards: ReturnType<typeof getAwards>["items"];
+}) {
+  const first = id === "projects";
+  const headingId = `${id}-title`;
+  return (
+    <section
+      id={id}
+      aria-labelledby={headingId}
+      className={SLIDE}
+    >
+      <Container wide className="flex w-full flex-col gap-8 [@media(max-height:56rem)]:lg:gap-6">
+        <SectionTitle
+          title={slide.title || "참여한 프로젝트"}
+          id={headingId}
+          description={slide.description}
+          aside={
+            first ? (
+              <ButtonLink
+                href="/projects/"
+                variant="outline"
+                size="sm"
+              >
+                전체 프로젝트
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </ButtonLink>
+            ) : undefined
+          }
+        />
+        <ProjectGrid
+          projects={slide.items}
+          awards={awards}
+          headingLevel="h3"
+          compact
+        />
+      </Container>
+    </section>
+  );
+}
+
 export default function HomePage() {
   const profile = getProfile();
   const projects = getPublishedProjects();
   const featured = getFeaturedProjects()[0];
-  const hasPipeline = !!featured?.sections.some(
-    (s) =>
-      s.type === "flow" &&
-      s.visible &&
-      (s.figures.length > 0 || s.steps.length > 0),
-  );
   const awards = getAwards();
   const contact = getContact();
   const proofBadges = awards.items.filter((a) => a.highlight);
@@ -156,12 +203,7 @@ export default function HomePage() {
     (a) => a.category === "award" && a.highlight,
   );
   // 프로젝트는 분류(track)별로 한 화면씩. 분류 없는 프로젝트는 마지막 화면에 붙인다.
-  const projectSlides: {
-    key: string;
-    title: string;
-    description?: string;
-    items: typeof projects;
-  }[] = TRACKS.map((t) => ({
+  const projectSlides: ProjectSlide[] = TRACKS.map((t) => ({
     key: t.key,
     title: t.title,
     description: t.description,
@@ -179,28 +221,31 @@ export default function HomePage() {
   const fieldWork = profile.fieldWork?.items.length
     ? profile.fieldWork
     : undefined;
+  // AI 프로젝트 화면은 실무·플레이 경험 앞, 나머지 분류는 뒤에 둔다
+  const aiSlides = projectSlides.filter((s) => s.key === "ai");
+  const otherSlides = projectSlides.filter((s) => s.key !== "ai");
+  /** 처음 나오는 프로젝트 화면이 #projects를 맡는다 */
+  const firstSlideKey = (aiSlides[0] ?? otherSlides[0])?.key;
+  const slideId = (key: string) =>
+    key === firstSlideKey ? "projects" : `projects-${key}`;
+  const slideSpy = (slide: ProjectSlide): SpyItem => ({
+    id: slideId(slide.key),
+    label: slide.title || "참여한 프로젝트",
+  });
   // 오른쪽 점 내비게이션(Scrollspy) 항목: 화면(섹션) 순서와 같다
   const spyItems: SpyItem[] = [
     { id: "top", label: "소개" },
     ...(featured ? [{ id: "featured", label: "대표 프로젝트" }] : []),
-    ...(featured && hasPipeline
-      ? [{ id: "featured-pipeline", label: "AI 게임 제작 파이프라인" }]
+    ...(projectSlides.length === 0
+      ? [{ id: "projects", label: "참여한 프로젝트" }]
       : []),
-    ...(projectSlides.length > 0
-      ? projectSlides.flatMap((slide, i) => [
-          {
-            id: i === 0 ? "projects" : `projects-${slide.key}`,
-            label: slide.title || "참여한 프로젝트",
-          },
-          ...(slide.key === "ai" && aiAutomation
-            ? [{ id: "ai-automation", label: "AI 업무 자동화" }]
-            : []),
-        ])
-      : [{ id: "projects", label: "참여한 프로젝트" }]),
+    ...aiSlides.map(slideSpy),
+    ...(aiAutomation ? [{ id: "ai-automation", label: "AI 업무 자동화" }] : []),
     ...(fieldWork ? [{ id: "career-field", label: "현업 실무 경험" }] : []),
     ...(profile.gamerMetrics.length > 0
       ? [{ id: "experience", label: "최상위권 플레이 경험" }]
       : []),
+    ...otherSlides.map(slideSpy),
     ...(profile.activities.length > 0
       ? [
           {
@@ -353,62 +398,25 @@ export default function HomePage() {
 
         {/* ---------------- ② 대표 프로젝트 ---------------- */}
         {featured && <FeaturedBand project={featured} id="featured" />}
-        {featured && (
-          <FeaturedPipeline project={featured} id="featured-pipeline" />
-        )}
 
-        {/* ---------------- ④ 프로젝트: 분류별로 한 화면씩 ---------------- */}
-        {projectSlides.map((slide, i) => {
-          const first = i === 0;
-          const headingId = first
-            ? "projects-title"
-            : `projects-${slide.key}-title`;
-          return (
-            <Fragment key={slide.key}>
-              <section
-                id={first ? "projects" : `projects-${slide.key}`}
-                aria-labelledby={headingId}
-                className={SLIDE}
-              >
-                <Container wide className="flex w-full flex-col gap-8 [@media(max-height:56rem)]:lg:gap-6">
-                  <SectionTitle
-                    title={slide.title || "참여한 프로젝트"}
-                    id={headingId}
-                    description={slide.description}
-                    aside={
-                      first ? (
-                        <ButtonLink
-                          href="/projects/"
-                          variant="outline"
-                          size="sm"
-                        >
-                          전체 프로젝트
-                          <ArrowRight className="size-4" aria-hidden="true" />
-                        </ButtonLink>
-                      ) : undefined
-                    }
-                  />
-                  <ProjectGrid
-                    projects={slide.items}
-                    awards={awards.items}
-                    headingLevel="h3"
-                    compact
-                  />
-                </Container>
-              </section>
-              {/* ④-1 AI 업무 자동화: AI 프로젝트 화면 바로 다음 */}
-              {slide.key === "ai" && aiAutomation && (
-                <ShowcaseSection
-                  id="ai-automation"
-                  data={aiAutomation}
-                  fallback="AI 업무 자동화"
-                  columns={3}
-                  numberPrefix="AI"
-                />
-              )}
-            </Fragment>
-          );
-        })}
+        {/* ---------------- ③ AI: 프로젝트 → 업무 자동화 ---------------- */}
+        {aiSlides.map((slide) => (
+          <ProjectSlideSection
+            key={slide.key}
+            slide={slide}
+            id={slideId(slide.key)}
+            awards={awards.items}
+          />
+        ))}
+        {aiAutomation && (
+          <ShowcaseSection
+            id="ai-automation"
+            data={aiAutomation}
+            fallback="AI 업무 자동화"
+            columns={3}
+            numberPrefix="AI"
+          />
+        )}
         {projectSlides.length === 0 && (
           <section
             id="projects"
@@ -422,7 +430,7 @@ export default function HomePage() {
           </section>
         )}
 
-        {/* ---------------- ④-2 현업 실무 경험: 프로젝트 화면들 다음 ---------------- */}
+        {/* ---------------- ④ 현업 실무 경험 ---------------- */}
         {fieldWork && (
           <ShowcaseSection
             id="career-field"
@@ -433,7 +441,7 @@ export default function HomePage() {
           />
         )}
 
-        {/* ---------------- ⑤ 게임 디자인을 위한 경험: 플레이 / 현장 한 화면씩 ---------------- */}
+        {/* ---------------- ⑤ 게임 디자인을 위한 경험: 플레이 ---------------- */}
         {profile.gamerMetrics.length > 0 && (
           <section
             id="experience"
@@ -512,6 +520,18 @@ export default function HomePage() {
             </Container>
           </section>
         )}
+
+        {/* ---------------- ⑥ 나머지 프로젝트: 기획·개발 → 문서 ---------------- */}
+        {otherSlides.map((slide) => (
+          <ProjectSlideSection
+            key={slide.key}
+            slide={slide}
+            id={slideId(slide.key)}
+            awards={awards.items}
+          />
+        ))}
+
+        {/* ---------------- ⑦ 게임 디자인을 위한 경험: 현장 ---------------- */}
         {profile.activities.length > 0 && (
           <section
             id={
