@@ -171,7 +171,7 @@
       "description": "Windows 빌드와 쇼케이스 영상(1분 58초) 제출"
     }
   ],
-  "featured": true,
+  "featured": false,
   "published": true,
   "displayOrder": 5,
   "playBuild": {

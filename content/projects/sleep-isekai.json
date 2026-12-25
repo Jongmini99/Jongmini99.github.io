@@ -1,0 +1,387 @@
+{
+  "id": "sleep-isekai",
+  "slug": "sleep-isekai",
+  "title": "잠들면 이세계",
+  "subtitle": "현실의 물건을 챙겨 잠들면 이세계의 무기가 되는 액션 로그라이트",
+  "tagline": "챙겨 잠든 물건이 밤의 무기가 되는 액션 로그라이트",
+  "description": "무시받던 대학 신입생이 잠들 때마다 이세계로 넘어가, 현실에서 하찮던 물건으로 싸우고 거기서 얻은 용기로 현실을 바꾸는 웹 게임",
+  "genre": "액션 로그라이트 + 라이프 시뮬레이션",
+  "platform": "웹(PC) · 키보드·마우스 전용 · 약 26MB",
+  "developmentPeriod": {
+    "start": "2026-12",
+    "end": "2026-12"
+  },
+  "developmentType": "개인 프로젝트 (1인 + AI)",
+  "roleSummary": "기획 · 핵심 결정 · 검수 · 플레이 판단",
+  "roles": [
+    "게임 기획 및 핵심 시스템 결정",
+    "프로토타입을 직접 플레이해 재미 판정, 재설계 결정",
+    "AI 제안의 수용·반려 판단과 이유 기록",
+    "AI가 만든 코드·리소스 검수"
+  ],
+  "technologies": [
+    "TypeScript",
+    "three.js",
+    "Web Audio",
+    "esbuild",
+    "Node.js",
+    "Biome",
+    "Claude Code",
+    "Codex",
+    "Antigravity",
+    "GPT 이미지 생성",
+    "Gemini",
+    "Tripo",
+    "Blender",
+    "Stable Audio 3 Medium"
+  ],
+  "track": "ai",
+  "keyTakeaways": {
+    "problem": "첫 프로토타입 재미 판정 6개 문항 모두 \"아니요\"",
+    "solution": "수치 성장 제거 · 물건마다 다른 조작으로 재설계",
+    "result": "무기 12종 · 엔딩 7개 완성, 자동 테스트 3,040개 통과"
+  },
+  "highlights": [
+    "첫 프로토타입 재미 판정 6개 문항 \"아니요\" → 핵심 시스템 재설계",
+    "물건마다 조작·자원이 다른 무기 12종",
+    "세 번의 밤과 그 사이의 낮 · 엔딩 7개",
+    "1인 + AI · 자동 테스트 3,040개 통과"
+  ],
+  "thumbnail": {
+    "src": "/uploads/images/sleep-isekai/sleep-isekai-thumbnail.webp",
+    "alt": "잠들면 이세계 타이틀 화면. 모닥불을 사이에 두고 왼쪽에는 편의점 앞의 현실 인물들, 오른쪽에는 이세계 인물들이 앉아 있다"
+  },
+  "heroImage": {
+    "src": "/uploads/images/sleep-isekai/sleep-isekai-hero.webp",
+    "alt": "잠들면 이세계 타이틀 화면. 모닥불을 사이에 두고 현실의 편의점 골목과 이세계 마을이 이어져 있다"
+  },
+  "heroVideo": {
+    "src": "/uploads/images/sleep-isekai/sleep-isekai-clip.mp4",
+    "poster": {
+      "src": "/uploads/images/sleep-isekai/sleep-isekai-hero.webp",
+      "alt": "잠들면 이세계 타이틀 화면"
+    }
+  },
+  "gallery": [
+    {
+      "src": "/uploads/images/sleep-isekai/05-umbrella-fight.webp",
+      "alt": "비 내리는 전투장에서 우산을 든 주인공이 적 네 마리와 싸우는 화면. 오른쪽 아래에 물 뿌리기, 우산 돌리기, 먹구름 기술 칸이 있다",
+      "caption": "우산 전투"
+    },
+    {
+      "src": "/uploads/images/sleep-isekai/06-boss-mossback.webp",
+      "alt": "검과 방패를 든 주인공이 돌기둥 네 개가 있는 전투장에서 보스 이끼뿔에게 검을 휘두르는 화면",
+      "caption": "보스 「이끼뿔」"
+    },
+    {
+      "src": "/uploads/images/sleep-isekai/07-boss-sage.webp",
+      "alt": "손전등을 켠 주인공과 지팡이를 든 보스 산양 현자. 바닥에 붉은 공격 예고 줄이 여러 갈래로 뻗어 있다",
+      "caption": "보스 「산양 현자」와 손전등 전투"
+    },
+    {
+      "src": "/uploads/images/sleep-isekai/08-sage-arrival.webp",
+      "alt": "눈 내리는 전투장에 산양 현자가 나타나고 바닥에 '겨울을 부른 자' 글자가 떠오르는 등장 장면",
+      "caption": "보스 등장 장면"
+    },
+    {
+      "src": "/uploads/images/sleep-isekai/04-village.webp",
+      "alt": "밤의 이세계 마을 광장. 모닥불 앞의 주인공 둘레에 마을 사람들이 서 있고 지금 무기로 낡은 우산이 표시된다",
+      "caption": "이세계 마을"
+    },
+    {
+      "src": "/uploads/images/sleep-isekai/02-room.webp",
+      "alt": "낮의 자취방. 선풍기, 우산, 로봇청소기, 프라이팬, 모기채, 전자레인지가 놓여 있고 집주인의 월세 독촉 메시지가 떠 있다",
+      "caption": "자취방"
+    },
+    {
+      "src": "/uploads/images/sleep-isekai/03-alley.webp",
+      "alt": "비 오는 동네 골목. 빌라 입구와 공사장, 24시 편의점 앞에 주인공과 이웃이 서 있다",
+      "caption": "우리 동네"
+    },
+    {
+      "src": "/uploads/images/sleep-isekai/01-title.webp",
+      "alt": "잠들면 이세계 타이틀 화면. 게임 시작, 이어하기, 사진첩, 선반, 전투 연습 메뉴가 있다",
+      "caption": "타이틀 화면"
+    }
+  ],
+  "videos": [],
+  "documents": [],
+  "externalLinks": [
+    {
+      "label": "웹에서 플레이하기",
+      "url": "https://jongmini99.github.io/play/sleep-isekai/",
+      "description": "PC 키보드·마우스 전용, 약 26MB"
+    }
+  ],
+  "achievements": [],
+  "featured": true,
+  "published": true,
+  "displayOrder": 6,
+  "playUrl": "https://jongmini99.github.io/play/sleep-isekai/",
+  "sections": [
+    {
+      "id": "overview",
+      "type": "richText",
+      "title": "프로젝트 개요",
+      "visible": true,
+      "width": "full",
+      "body": "> 월세 걱정하던 평범한 내가, 두 세계를 구하게 된 이야기.\n\n무시받던 대학 신입생이 잠들 때마다 이세계로 넘어가, 현실에서 하찮던 물건으로 싸우고 거기서 얻은 용기로 현실을 바꾸는 게임입니다. **\"이 물건을 가지고 잠들면 어떻게 싸우게 될까?\"** 라는 질문에서 설계를 시작했습니다.\n\n세 번의 밤과 그 사이의 낮으로 구성되며 엔딩은 7개입니다. 2026-12-12에 시작해 12-17에 처음 완성했고, 12-25에 리소스를 새로 바꾼 포트폴리오판을 만들었습니다."
+    },
+    {
+      "id": "development-info",
+      "type": "projectInfo",
+      "title": "개발 정보",
+      "visible": true,
+      "width": "half"
+    },
+    {
+      "id": "roles",
+      "type": "roles",
+      "title": "담당 역할 및 기여",
+      "visible": true,
+      "width": "half"
+    },
+    {
+      "id": "pipeline",
+      "type": "flow",
+      "title": "AI 게임 제작 파이프라인",
+      "visible": true,
+      "width": "full",
+      "intro": "기획과 핵심 결정, 검수, 플레이 판단은 본인이 하고 코드 구현과 리소스 제작, 테스트는 AI가 맡았습니다.",
+      "steps": [
+        {
+          "label": "기획·결정 (본인)",
+          "text": "게임 기획, 핵심 시스템 결정"
+        },
+        {
+          "label": "구현 (AI)",
+          "text": "TypeScript, three.js 코드 작성"
+        },
+        {
+          "label": "리소스 제작 (AI)",
+          "text": "캐릭터·지형·이펙트·효과음 제작"
+        },
+        {
+          "label": "테스트 (AI)",
+          "text": "자동 테스트 작성·실행"
+        },
+        {
+          "label": "검수·플레이 판단 (본인)",
+          "text": "직접 플레이해 재미 판정, 결과물 검수"
+        }
+      ]
+    },
+    {
+      "id": "redesign",
+      "type": "flow",
+      "title": "재미 판정 \"아니요\" 6개 → 핵심 시스템 재설계",
+      "visible": true,
+      "width": "full",
+      "intro": "첫 프로토타입을 직접 플레이해 재미를 판정했습니다. 결과를 보고 검 강화 같은 수치를 조절하는 대신 핵심 시스템을 다시 설계하기로 했습니다.",
+      "steps": [
+        {
+          "label": "문제",
+          "text": "12/13 첫 프로토타입 플레이, 재미 판정 6개 문항 모두 \"아니요\""
+        },
+        {
+          "label": "판단",
+          "text": "수치 조절 대신 핵심 시스템 재설계 결정"
+        },
+        {
+          "label": "조치",
+          "text": "수치 성장 제거, 물건마다 조작과 결정적인 순간을 다르게 설계"
+        },
+        {
+          "label": "결과",
+          "text": "무기 12종과 세 번의 밤, 엔딩까지 완성 · 자동 테스트 3,040개 통과"
+        }
+      ]
+    },
+    {
+      "id": "weapons",
+      "type": "infoTable",
+      "title": "물건마다 조작이 다른 무기 12종",
+      "visible": true,
+      "width": "full",
+      "intro": "무기마다 조작, 자원, 결정적인 순간이 다릅니다.",
+      "figures": [
+        {
+          "src": "/uploads/images/sleep-isekai/05-umbrella-fight.webp",
+          "alt": "비 내리는 전투장에서 우산을 든 주인공이 적 네 마리와 싸우는 화면. 오른쪽 아래에 물 뿌리기, 우산 돌리기, 먹구름 기술 칸이 있다",
+          "caption": "우산 전투"
+        },
+        {
+          "src": "/uploads/images/sleep-isekai/07-boss-sage.webp",
+          "alt": "손전등을 켠 주인공과 지팡이를 든 보스 산양 현자. 바닥에 붉은 공격 예고 줄이 여러 갈래로 뻗어 있다",
+          "caption": "보스 「산양 현자」와 손전등 전투"
+        }
+      ],
+      "rows": [
+        {
+          "label": "기본 무기 2종",
+          "value": "검과 방패, 완드"
+        },
+        {
+          "label": "현실 물건 10종",
+          "value": "우산, 손전등, 로봇청소기, 줄자, 프라이팬, 스마트폰, 전자레인지, 이불, 선풍기, 모기채"
+        },
+        {
+          "label": "예) 손전등",
+          "value": "적을 밝혔다가 불을 끄면 차례로 폭발"
+        },
+        {
+          "label": "예) 로봇청소기",
+          "value": "적을 빨아들였다가 뿜어내기"
+        },
+        {
+          "label": "예) 프라이팬",
+          "value": "공격을 되받아쳐 홈런"
+        }
+      ]
+    },
+    {
+      "id": "two-worlds",
+      "type": "infoTable",
+      "title": "낮의 선택은 밤으로, 밤의 전리품은 낮으로",
+      "visible": true,
+      "width": "full",
+      "intro": "낮에 챙긴 것과 들른 곳이 밤의 전투를 바꾸고, 밤에 얻은 것이 현실의 문제를 푸는 데 쓰입니다.",
+      "figures": [
+        {
+          "src": "/uploads/images/sleep-isekai/02-room.webp",
+          "alt": "낮의 자취방. 선풍기, 우산, 로봇청소기, 프라이팬, 모기채, 전자레인지가 놓여 있고 집주인의 월세 독촉 메시지가 떠 있다",
+          "caption": "낮: 자취방"
+        },
+        {
+          "src": "/uploads/images/sleep-isekai/04-village.webp",
+          "alt": "밤의 이세계 마을 광장. 모닥불 앞의 주인공 둘레에 마을 사람들이 서 있고 지금 무기로 낡은 우산이 표시된다",
+          "caption": "밤: 이세계 마을"
+        }
+      ],
+      "rows": [
+        {
+          "label": "낮에 챙긴 물건",
+          "value": "→ 밤의 무기"
+        },
+        {
+          "label": "낮에 간 곳",
+          "value": "→ 밤의 물음표 방"
+        },
+        {
+          "label": "밤의 전리품",
+          "value": "→ 전당포에 팔아 월세 30만 원 마련"
+        },
+        {
+          "label": "싸워 얻은 용기",
+          "value": "→ 현실에서 \"싫어\"라고 말하기"
+        }
+      ]
+    },
+    {
+      "id": "decision-log",
+      "type": "infoTable",
+      "title": "결정마다 이유를 함께 기록",
+      "visible": true,
+      "width": "full",
+      "intro": "AI와 만든 결과에서 누가 무엇을 정했는지 알 수 있도록 결정을 세 가지로 나눠 이유와 함께 남겼습니다.",
+      "rows": [
+        {
+          "label": "[결정]",
+          "value": "본인이 정한 것"
+        },
+        {
+          "label": "[AI 제안·수용]",
+          "value": "AI가 제안하고 본인이 받아들인 것"
+        },
+        {
+          "label": "[AI 제안·반려]",
+          "value": "AI가 제안했지만 본인이 돌려보낸 것"
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "type": "infoTable",
+      "title": "제작 도구와 리소스 출처",
+      "visible": true,
+      "width": "full",
+      "rows": [
+        {
+          "label": "게임·빌드",
+          "value": "TypeScript, three.js, Web Audio, esbuild, Node.js, Biome"
+        },
+        {
+          "label": "구현·검토",
+          "value": "Claude Code, Codex, Antigravity"
+        },
+        {
+          "label": "이세계 캐릭터·지형·이펙트",
+          "value": "Claude Code가 작성한 생성 코드로 제작"
+        },
+        {
+          "label": "인물·공간 시안",
+          "value": "GPT 이미지 생성, Gemini, Tripo"
+        },
+        {
+          "label": "모델 편집",
+          "value": "Blender"
+        },
+        {
+          "label": "효과음",
+          "value": "Stable Audio 3 Medium · Sound effects: Powered by Stability AI"
+        }
+      ]
+    },
+    {
+      "id": "how-to-play",
+      "type": "infoTable",
+      "title": "플레이 방법",
+      "visible": true,
+      "width": "half",
+      "intro": "설치 없이 브라우저에서 바로 실행됩니다.",
+      "rows": [
+        {
+          "label": "필요 환경",
+          "value": "PC 키보드·마우스 전용 (모바일 조작 미지원)"
+        },
+        {
+          "label": "용량",
+          "value": "약 26MB"
+        },
+        {
+          "label": "플레이 시간",
+          "value": "핵심 이야기 10~20분 (G 키로 핵심 이야기만 진행)"
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "type": "infoTable",
+      "title": "기본 조작",
+      "visible": true,
+      "width": "half",
+      "rows": [
+        {
+          "label": "이동",
+          "value": "WASD"
+        },
+        {
+          "label": "공격",
+          "value": "마우스 좌클릭·우클릭"
+        },
+        {
+          "label": "기술",
+          "value": "Q, E"
+        },
+        {
+          "label": "필살기",
+          "value": "R"
+        },
+        {
+          "label": "회피",
+          "value": "Space"
+        }
+      ]
+    }
+  ]
+}
