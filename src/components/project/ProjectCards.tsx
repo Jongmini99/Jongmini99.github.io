@@ -27,6 +27,7 @@ const href = (p: Project) => `/projects/${p.slug}/`;
  * 홈 대표 프로젝트 화면 (첫 화면 다음 두 번째 화면).
  * 제목은 작게, 강조할 내용(한 줄 소개·핵심 성과 불릿·작업 흐름)은 크게 보여 준다.
  * 비주얼은 YouTube 영상(videos 첫 번째, 클릭 시 재생) → 무음 반복 영상(heroVideo) → 상세 헤더 이미지 → 대표 이미지 순.
+ * YouTube 영상과 heroVideo가 모두 있으면 heroVideo를 반복 재생하다가, 누르면 같은 자리에서 YouTube 영상을 재생한다.
  * 작업 흐름(AI 게임 제작 파이프라인) 도표는 상세 페이지에 두고, 첫 흐름(flow) 섹션으로 바로 가는 버튼을 둔다.
  */
 export function FeaturedBand({
@@ -41,6 +42,25 @@ export function FeaturedBand({
   const youtube = project.videos[0];
   const video = project.heroVideo;
   const pipeline = project.sections.find((s) => s.type === "flow" && s.visible);
+  const clip = video && (
+    <>
+      {/* 동작 줄이기 설정이면 영상 대신 정지 화면을 보여 준다 */}
+      <video
+        className="size-full object-cover motion-reduce:hidden"
+        src={withBasePath(video.src)}
+        poster={video.poster ? withBasePath(video.poster.src) : undefined}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        aria-label={`${project.title} 플레이 영상 (소리 없음)`}
+      />
+      <span className="hidden size-full motion-reduce:block">
+        <MediaImage image={video.poster ?? image} decorative />
+      </span>
+    </>
+  );
   return (
     <section
       id={id}
@@ -138,27 +158,10 @@ export function FeaturedBand({
                   video={youtube}
                   thumbnail="maxres"
                   listenPlayEvent
+                  preview={clip}
                 />
-              ) : video ? (
-                <>
-                  {/* 동작 줄이기 설정이면 영상 대신 정지 화면을 보여 준다 */}
-                  <video
-                    className="size-full object-cover motion-reduce:hidden"
-                    src={withBasePath(video.src)}
-                    poster={
-                      video.poster ? withBasePath(video.poster.src) : undefined
-                    }
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    preload="metadata"
-                    aria-label={`${project.title} 플레이 영상 (소리 없음)`}
-                  />
-                  <div className="hidden size-full motion-reduce:block">
-                    <MediaImage image={video.poster ?? image} decorative />
-                  </div>
-                </>
+              ) : clip ? (
+                clip
               ) : (
                 <MediaImage
                   image={image}

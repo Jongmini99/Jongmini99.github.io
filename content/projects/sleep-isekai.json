@@ -104,7 +104,13 @@
       "caption": "타이틀 화면"
     }
   ],
-  "videos": [],
+  "videos": [
+    {
+      "title": "잠들면 이세계 90초 소개 영상 (2026-12-25)",
+      "youtubeUrl": "https://youtu.be/jBpAteh3zRk",
+      "description": "낮의 현실과 밤의 이세계를 오가는 플레이 소개 영상"
+    }
+  ],
   "documents": [],
   "externalLinks": [
     {

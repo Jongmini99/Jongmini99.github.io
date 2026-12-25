@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Play } from "lucide-react";
 import type { z } from "zod";
 import type { VideoSchema } from "@/content/schema";
@@ -18,11 +18,14 @@ export function YouTubeFrame({
   video,
   thumbnail = "hq",
   listenPlayEvent,
+  preview,
 }: {
   video: Video;
   thumbnail?: "hq" | "maxres";
   /** true면 히어로 트레일러 버튼의 재생 요청(PLAY_TRAILER_EVENT)을 받아 바로 재생하고 플레이어로 포커스를 옮긴다 */
   listenPlayEvent?: boolean;
+  /** 재생 전에 YouTube 썸네일 대신 보여 줄 화면 (예: 무음 반복 클립). 장식용으로 취급한다 */
+  preview?: ReactNode;
 }) {
   const [active, setActive] = useState(false);
   const [focusOnLoad, setFocusOnLoad] = useState(false);
@@ -56,8 +59,14 @@ export function YouTubeFrame({
           />
   ) : (
     <button type="button" onClick={() => setActive(true)} className="group absolute inset-0">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={youTubeThumbnailUrl(id, thumbnail)} alt="" loading="lazy" className="size-full object-cover opacity-80" />
+      {preview ? (
+        <span aria-hidden="true" className="absolute inset-0 block">
+          {preview}
+        </span>
+      ) : (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={youTubeThumbnailUrl(id, thumbnail)} alt="" loading="lazy" className="size-full object-cover opacity-80" />
+      )}
       <span className="absolute inset-0 flex items-center justify-center">
         <span className="flex size-16 items-center justify-center rounded-full bg-accent-solid text-accent-fg transition-colors duration-150 group-hover:bg-accent-solid-hover">
           <Play className="size-7 translate-x-0.5" aria-hidden="true" fill="currentColor" />
