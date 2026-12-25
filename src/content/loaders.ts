@@ -57,7 +57,7 @@ function parseFile<T extends z.ZodType>(file: string, schema: T): z.infer<T> {
 
 let projectsCache: Project[] | null = null;
 
-/** 공개 여부와 관계없이 모든 프로젝트 (검증 포함). displayOrder → title 순 정렬 */
+/** 공개 여부와 관계없이 모든 프로젝트 (검증 포함). 대표 프로젝트(featured) → displayOrder → title 순 정렬 */
 export function getAllProjects(): Project[] {
   if (projectsCache && process.env.NODE_ENV === "production") return projectsCache;
 
@@ -79,7 +79,12 @@ export function getAllProjects(): Project[] {
     });
   }
 
-  projects.sort((a, b) => a.displayOrder - b.displayOrder || a.title.localeCompare(b.title, "ko"));
+  projects.sort(
+    (a, b) =>
+      Number(b.featured) - Number(a.featured) ||
+      a.displayOrder - b.displayOrder ||
+      a.title.localeCompare(b.title, "ko"),
+  );
   projectsCache = projects;
   return projects;
 }
